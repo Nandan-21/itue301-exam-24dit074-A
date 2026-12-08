@@ -73,10 +73,10 @@ const AgentPanel = () => {
 
       <div className="agent-grid">
         <section className="card">
-          <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>
+          <h2 style={{ marginTop: 0, marginBottom: '0.25rem', fontSize: '1.15rem' }}>
             Parcel Status Updates
           </h2>
-          <p className="page-subtitle" style={{ marginBottom: '1rem' }}>
+          <p className="page-subtitle" style={{ marginBottom: '1.15rem' }}>
             Sequential transition flow: booked → in-transit → out-for-delivery → delivered
           </p>
 
@@ -124,10 +124,10 @@ const AgentPanel = () => {
         </section>
 
         <section className="card">
-          <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>
+          <h2 style={{ marginTop: 0, marginBottom: '0.25rem', fontSize: '1.15rem' }}>
             Dispatch Hub Operations
           </h2>
-          <p className="page-subtitle" style={{ marginBottom: '1rem' }}>
+          <p className="page-subtitle" style={{ marginBottom: '1.15rem' }}>
             Toggling a hub invalidates the cached hub list on the backend.
           </p>
 
@@ -137,10 +137,16 @@ const AgentPanel = () => {
             {hubs.map((hub) => (
               <div key={hub._id} className="hub-row">
                 <div>
-                  <div style={{ fontWeight: 600 }}>{hub.name}</div>
+                  <div style={{ fontWeight: 600 }}>
+                    {hub.name}
+                    <span
+                      className={`hub-status-pill ${hub.isOperational ? 'online' : 'offline'}`}
+                    >
+                      {hub.isOperational ? 'Operational' : 'Offline'}
+                    </span>
+                  </div>
                   <div className="hub-meta">
-                    {hub.city} · {hub.pincode} ·{' '}
-                    <strong>{hub.isOperational ? 'Operational' : 'Offline'}</strong>
+                    {hub.city} · Pincode {hub.pincode}
                   </div>
                 </div>
                 <button

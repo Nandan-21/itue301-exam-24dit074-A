@@ -16,9 +16,13 @@ const NavBar = () => {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="navbar-brand">
+        <Link
+          to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'}
+          className="navbar-brand"
+        >
           <span className="brand-badge">SP</span>
           <span>SwiftParcel</span>
+          <span className="brand-tag">Courier &amp; Hub Ops</span>
         </Link>
 
         <nav className="navbar-links" aria-label="Primary Navigation">
@@ -53,7 +57,8 @@ const NavBar = () => {
           {token && (
             <div className="nav-user-group">
               <span className="nav-user-pill">
-                {customer?.name || 'User'} ({role})
+                <span>{customer?.name || 'User'}</span>
+                <span className="role-chip">{role}</span>
               </span>
               <button type="button" className="btn btn-outline-light" onClick={handleLogout}>
                 Logout

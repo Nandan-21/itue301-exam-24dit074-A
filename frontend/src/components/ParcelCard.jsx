@@ -29,7 +29,10 @@ const ParcelCard = ({
 
         <div className="parcel-tags">
           {isExpress && <span className="express-tag">EXPRESS</span>}
-          <span className={`status-badge status-${badgeColor}`}>{status}</span>
+          <span className={`status-badge status-${badgeColor}`}>
+            <span className="status-dot" aria-hidden="true" />
+            {status}
+          </span>
         </div>
       </div>
 
@@ -53,7 +56,7 @@ const ParcelCard = ({
 
         <div className="parcel-detail-item">
           <span className="detail-label">Charge</span>
-          <span className="detail-value">₹{charge}</span>
+          <span className="detail-value parcel-charge-value">₹{charge}</span>
         </div>
       </div>
 

@@ -14,7 +14,7 @@ A full-stack courier booking, hub management, and parcel tracking platform built
 | **Roll Number** | 24DIT074 |
 | **Examination Set** | Set A |
 | **Project Name** | SwiftParcel Courier Booking & Tracking System |
-| **Repository** | `itue301-exam-24dit074-A` ([GitHub Link]( https://github.com/Nandan-21/itue301-exam-24dit074-A.git)) |
+| **Repository** | `itue301-exam-24dit074-A` ([GitHub Link](https://github.com/Nandan-21/itue301-exam-24dit074-A.git)) |
 
 ---
 
@@ -114,7 +114,7 @@ itue301-exam-24dit074-A/
 
 1. Clone the repository:
    ```bash
-   git clone  https://github.com/Nandan-21/itue301-exam-24dit074-A.git
+   git clone https://github.com/Nandan-21/itue301-exam-24dit074-A.git
    cd itue301-exam-24dit074-A
    ```
 2. Install backend dependencies:
@@ -259,10 +259,10 @@ Measured directly from `npm run build` (`vite build`) in `frontend/`:
 
 | Build Configuration | Main JS Bundle | Main JS (Gzip) | Separate `AgentPanel` Chunk |
 | :--- | :--- | :--- | :--- |
-| **Before `React.lazy`** (`dist/assets/index-BYdAC8Fg.js`) | `200.85 kB` | `65.00 kB` | None (`0 kB` — bundled in main) |
-| **After `React.lazy` + `Suspense`** (`dist/assets/index-bNll8AFy.js`) | `199.03 kB` | `64.91 kB` | `3.26 kB` (`1.27 kB` gzip) (`AgentPanel-Ct6N7Ja1.js`) |
+| **Before `React.lazy`** (`dist/assets/index-DVfZzCIR.js`) | `202.74 kB` | `65.40 kB` | None (`0 kB` — bundled in main) |
+| **After `React.lazy` + `Suspense`** (`dist/assets/index-Dlza8RIv.js`) | `200.81 kB` | `65.28 kB` | `3.38 kB` (`1.30 kB` gzip) (`AgentPanel-CGASbWIz.js`) |
 
-In `frontend/dist/index.html`, only `index-bNll8AFy.js` is preloaded; `AgentPanel-Ct6N7Ja1.js` is dynamically imported only when an authenticated agent navigates to `/agent`.
+In `frontend/dist/index.html`, only `index-Dlza8RIv.js` is preloaded; `AgentPanel-CGASbWIz.js` is dynamically imported only when an authenticated agent navigates to `/agent`.
 
 ---
 

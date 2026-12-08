@@ -20,11 +20,12 @@ const LoginPage = () => {
     return (
       <div className="auth-wrapper">
         <div className="card">
+          <span className="auth-hero-pill">Active Session</span>
           <h1 className="page-title">Welcome back to SwiftParcel</h1>
           <p className="page-subtitle">
             You are currently signed in with role <strong>{role}</strong>.
           </p>
-          <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem' }}>
+          <div style={{ marginTop: '1.35rem', display: 'flex', gap: '0.75rem' }}>
             <button
               type="button"
               className="btn btn-primary"
@@ -75,11 +76,14 @@ const LoginPage = () => {
   return (
     <div className="auth-wrapper">
       <div className="card">
-        <div className="page-header" style={{ marginBottom: '1rem' }}>
+        <span className="auth-hero-pill">SwiftParcel Dispatch Portal</span>
+        <div className="page-header" style={{ marginBottom: '1.15rem' }}>
           <div>
-            <h1 className="page-title">SwiftParcel Portal</h1>
+            <h1 className="page-title">
+              {mode === 'login' ? 'Sign in to your account' : 'Create customer account'}
+            </h1>
             <p className="page-subtitle">
-              Book shipments, monitor dispatch hubs, and track parcel status.
+              Book shipments, monitor dispatch hubs, and track parcel status in real time.
             </p>
           </div>
         </div>
@@ -192,8 +196,11 @@ const LoginPage = () => {
         </form>
 
         <div className="demo-hint">
-          Seeded accounts: Customer (<code>customer@swiftparcel.in</code> / <code>Customer@123</code>)
-          · Agent (<code>agent@swiftparcel.in</code> / <code>Agent@123</code>)
+          <strong>Seeded Demo Accounts</strong>
+          <br />
+          Customer: <code>customer@swiftparcel.in</code> / <code>Customer@123</code>
+          <br />
+          Agent: <code>agent@swiftparcel.in</code> / <code>Agent@123</code>
         </div>
       </div>
     </div>

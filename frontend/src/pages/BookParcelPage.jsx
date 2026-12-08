@@ -91,12 +91,12 @@ const BookParcelPage = () => {
   };
 
   return (
-    <div style={{ maxWidth: '640px', margin: '0 auto' }}>
+    <div style={{ maxWidth: '680px', margin: '0 auto' }}>
       <div className="page-header">
         <div>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
-            Schedule a pickup from an operational SwiftParcel hub.
+            Schedule a pickup from an operational SwiftParcel hub with instant tariff preview.
           </p>
         </div>
         <Link to="/my-parcels" className="btn btn-secondary">
@@ -145,36 +145,38 @@ const BookParcelPage = () => {
             </select>
           </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="destinationCity">
-              Destination City
-            </label>
-            <input
-              id="destinationCity"
-              type="text"
-              className="form-input"
-              value={destinationCity}
-              onChange={(e) => setDestinationCity(e.target.value)}
-              placeholder="e.g. Ahmedabad, Pune, Jaipur"
-              required
-            />
-          </div>
+          <div className="form-row-2">
+            <div className="form-group">
+              <label className="form-label" htmlFor="destinationCity">
+                Destination City
+              </label>
+              <input
+                id="destinationCity"
+                type="text"
+                className="form-input"
+                value={destinationCity}
+                onChange={(e) => setDestinationCity(e.target.value)}
+                placeholder="e.g. Ahmedabad, Pune, Jaipur"
+                required
+              />
+            </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="weightKg">
-              Weight (kg) — min 0.1 kg, max 30 kg
-            </label>
-            <input
-              id="weightKg"
-              type="number"
-              step="0.1"
-              min="0.1"
-              max="30"
-              className="form-input"
-              value={weightKg}
-              onChange={(e) => setWeightKg(e.target.value)}
-              required
-            />
+            <div className="form-group">
+              <label className="form-label" htmlFor="weightKg">
+                Weight (kg) — 0.1 to 30 kg
+              </label>
+              <input
+                id="weightKg"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="30"
+                className="form-input"
+                value={weightKg}
+                onChange={(e) => setWeightKg(e.target.value)}
+                required
+              />
+            </div>
           </div>
 
           <div className="form-group">
@@ -190,7 +192,10 @@ const BookParcelPage = () => {
                   checked={serviceType === 'standard'}
                   onChange={(e) => setServiceType(e.target.value)}
                 />
-                <span>Standard (Base rate)</span>
+                <span>
+                  Standard
+                  <span className="radio-subtext">₹50 base + ₹20/kg</span>
+                </span>
               </label>
 
               <label
@@ -203,15 +208,24 @@ const BookParcelPage = () => {
                   checked={serviceType === 'express'}
                   onChange={(e) => setServiceType(e.target.value)}
                 />
-                <span>Express (1.5× priority)</span>
+                <span>
+                  Express Priority
+                  <span className="radio-subtext">1.5× priority multiplier</span>
+                </span>
               </label>
             </div>
           </div>
 
           <div className="estimate-box">
-            <span className="estimate-label">
-              Estimated charge: ₹{estimatedCharge}
-            </span>
+            <div>
+              <div className="estimate-label">
+                Estimated charge: ₹{estimatedCharge}
+              </div>
+              <div className="estimate-formula">
+                Server verifies final tariff on booking (₹50 + ₹20 × weight
+                {serviceType === 'express' ? ' × 1.5' : ''})
+              </div>
+            </div>
             <span className="estimate-value">₹{estimatedCharge}</span>
           </div>
 
