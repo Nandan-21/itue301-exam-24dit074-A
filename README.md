@@ -14,7 +14,7 @@ A full-stack courier booking, hub management, and parcel tracking platform built
 | **Roll Number** | 24DIT074 |
 | **Examination Set** | Set A |
 | **Project Name** | SwiftParcel Courier Booking & Tracking System |
-| **Repository** | `itue301-exam-24dit074-A` ([GitHub Link](https://github.com/Nandan-21/itue301-exam-24it074-A.git)) |
+| **Repository** | `itue301-exam-24dit074-A` ([GitHub Link]( https://github.com/Nandan-21/itue301-exam-24dit074-A.git)) |
 
 ---
 
@@ -114,8 +114,8 @@ itue301-exam-24dit074-A/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Nandan-21/itue301-exam-24it074-A.git
-   cd itue301-exam-24it074-A
+   git clone  https://github.com/Nandan-21/itue301-exam-24dit074-A.git
+   cd itue301-exam-24dit074-A
    ```
 2. Install backend dependencies:
    ```bash
